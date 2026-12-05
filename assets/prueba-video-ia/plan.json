@@ -1,0 +1,28 @@
+{
+  "estado": "preparado_pendiente_conexion",
+  "proveedor_propuesto": "Runway",
+  "duracion_objetivo_por_clip": 5,
+  "formato": "16:9",
+  "audio": "sin narración generada; conservar la narración del proyecto al montar",
+  "nota": "Verificar modelos, cargas de archivos y costo real al conectar. No se han solicitado generaciones ni comprado créditos.",
+  "clips": [
+    {
+      "id": "01-la-noticia",
+      "imagen": "assets/prueba-video-ia/01-la-noticia.png",
+      "prompt": "Locked-off medium-wide shot. The reclining cartoon character lowers his smartphone from eye level toward his chest with both hands. His smile fades into concern. He turns his head and shifts his gaze toward the window, with a small natural movement of his shoulders. The phone remains a solid object held securely in his hands. Preserve the character's round cream face, black oval eyes, backward black cap with red underside, black hoodie with red lining, body proportions and the illustrated 2D style. The bedroom stays stable. One continuous restrained action with natural anticipation and settling. Camera stays still throughout.",
+      "criterios": ["El celular baja por movimiento de brazos y manos", "La cabeza gira y cambia la mirada", "El fondo permanece estable", "Se conservan cara, ropa y teléfono"]
+    },
+    {
+      "id": "02-la-puerta",
+      "imagen": "assets/prueba-video-ia/02-la-puerta.png",
+      "prompt": "Locked-off close shot. The worried cartoon character slowly extends his raised hand toward the door lever, bending his elbow and moving his shoulder naturally. Just before touching it, he hears a sound and abruptly stops. His eyes shift toward the peephole; his hand retreats slightly and settles. The door remains closed and the handle stationary. Preserve the same cream face, backward black-and-red cap, black hoodie with red lining, backpack and clean 2D illustrated style. One believable hesitant reaching action. Stable anatomy and stable background. Camera remains still.",
+      "criterios": ["El brazo se articula al alcanzar el picaporte", "Hay detención y retirada perceptibles", "La puerta no se abre", "No aparecen manos ni dedos adicionales"]
+    },
+    {
+      "id": "03-el-vecino",
+      "imagen": "assets/prueba-video-ia/03-el-vecino.png",
+      "prompt": "Fixed peephole point-of-view shot with the circular rim held completely still. The desperate cartoon neighbor leans slightly toward the viewer, his eyebrows lift with a pleading expression, and his lips move as if quietly asking for help. His raised palm moves gently closer to the door, then lowers a little as he waits. His neck, shoulders and arm move naturally with the gesture. Preserve his brown hair, gray cardigan, pale blue shirt, tired eyes and the small existing blood mark at the corner of his mouth. Preserve the illustrated 2D style, proportions and corridor lighting. A single restrained pleading performance, with stable facial identity. Camera remains fixed.",
+      "criterios": ["La boca cambia de forma al pedir ayuda", "El brazo y la cabeza actúan de forma independiente", "La mirilla permanece fija", "El rostro y la mancha no cambian de identidad"]
+    }
+  ]
+}

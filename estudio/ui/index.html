@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Estudio · YouTube Shorts</title>
+<style>
+  :root { --fondo:#101014; --panel:#18181f; --borde:#2a2a35; --texto:#e8e8ee;
+          --acento:#55d46a; --acento2:#6aa4ff; --peligro:#e05555; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fondo); color:var(--texto);
+         font-family:"Segoe UI",system-ui,sans-serif; }
+  header { padding:14px 22px; border-bottom:1px solid var(--borde);
+           display:flex; gap:14px; align-items:center; }
+  header h1 { font-size:18px; margin:0; letter-spacing:.5px; }
+  header .pill { font-size:12px; color:#9a9aa8; }
+  main { display:grid; grid-template-columns:250px 1fr 360px; gap:0;
+         min-height:calc(100vh - 55px); }
+  .col { padding:16px; overflow-y:auto; }
+  .col-izq { border-right:1px solid var(--borde); }
+  .col-der { border-left:1px solid var(--borde); }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:1.2px;
+       color:#8b8b98; margin:0 0 10px; }
+  ul#lista-guiones { list-style:none; margin:0 0 14px; padding:0; }
+  ul#lista-guiones li { padding:8px 10px; border-radius:8px; cursor:pointer;
+        font-size:13px; color:#c9c9d4; white-space:nowrap; overflow:hidden;
+        text-overflow:ellipsis; }
+  ul#lista-guiones li:hover { background:#20202a; }
+  ul#lista-guiones li.sel { background:#232331; color:#fff; }
+  button { background:#232331; color:var(--texto); border:1px solid var(--borde);
+           border-radius:8px; padding:8px 12px; font-size:13px; cursor:pointer; }
+  button:hover { border-color:#4a4a5c; }
+  button.primario { background:var(--acento); border-color:var(--acento);
+                    color:#0c1a0f; font-weight:600; }
+  button.sec { background:var(--acento2); border-color:var(--acento2);
+               color:#0c1220; font-weight:600; }
+  button.peligro { background:transparent; border-color:var(--peligro);
+                   color:var(--peligro); }
+  button:disabled { opacity:.45; cursor:default; }
+  .fila { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  label { font-size:12px; color:#9a9aa8; display:block; margin:10px 0 4px; }
+  select, input[type=text] { width:100%; background:#0e0e13; color:var(--texto);
+      border:1px solid var(--borde); border-radius:8px; padding:7px 9px;
+      font-size:13px; }
+  textarea { width:100%; min-height:380px; background:#0e0e13; color:#dcdce6;
+      border:1px solid var(--borde); border-radius:10px; padding:12px;
+      font-family:Consolas,monospace; font-size:12.5px; line-height:1.5;
+      resize:vertical; }
+  .avisos { font-size:12px; margin-top:8px; line-height:1.5; }
+  .avisos .err { color:var(--peligro); }
+  .avisos .warn { color:#e0b055; }
+  .avisos .ok { color:var(--acento); }
+  #log { background:#0b0b0f; border:1px solid var(--borde); border-radius:10px;
+         height:190px; overflow-y:auto; padding:10px; font-family:Consolas,monospace;
+         font-size:11.5px; line-height:1.45; white-space:pre-wrap; color:#b7b7c4; }
+  .barra { height:6px; background:#22222c; border-radius:4px; overflow:hidden;
+           margin:10px 0; }
+  .barra > div { height:100%; width:0%; background:linear-gradient(90deg,
+                 var(--acento), var(--acento2)); transition:width .4s; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .escena { position:relative; border-radius:10px; overflow:hidden;
+            border:1px solid var(--borde); }
+  .escena img { width:100%; display:block; }
+  .escena button { position:absolute; top:6px; right:6px; font-size:11px;
+                   padding:4px 8px; background:rgba(12,12,18,.8); }
+  .escena .num { position:absolute; top:6px; left:6px; font-size:11px;
+                 background:rgba(12,12,18,.8); padding:3px 7px; border-radius:6px; }
+  video { width:100%; border-radius:10px; border:1px solid var(--borde);
+          background:#000; margin-top:6px; }
+  .vacio { color:#66667a; font-size:12.5px; line-height:1.6; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎬 ESTUDIO · YouTube Shorts</h1>
+  <span class="pill" id="estado-pill">listo</span>
+</header>
+<main>
+  <div class="col col-izq">
+    <h2>Proyectos</h2>
+    <ul id="lista-guiones"></ul>
+    <div class="fila">
+      <input type="text" id="tema-nuevo" placeholder="Tema del video…">
+    </div>
+    <div class="fila">
+      <button onclick="crearGuion()">＋ Nuevo guion</button>
+    </div>
+    <h2 style="margin-top:18px">Cómo generar el guion</h2>
+    <p class="vacio">Pide a tu agente IA (OpenCode/Claude) que use la skill
+      <b>guion-supervivencia</b> para escribir el JSON y guárdalo con «Guardar».
+      También puedes escribirlo a mano.</p>
+  </div>
+
+  <div class="col">
+    <div class="fila" style="justify-content:space-between">
+      <h2 style="margin:0">Guion</h2>
+      <div class="fila" style="margin:0">
+        <button onclick="validar()">Validar</button>
+        <button class="primario" onclick="guardar()">Guardar</button>
+      </div>
+    </div>
+    <textarea id="editor" spellcheck="false"></textarea>
+    <div class="avisos" id="validacion"></div>
+  </div>
+
+  <div class="col col-der">
+    <h2>Producción</h2>
+    <label>Etapa</label>
+    <select id="etapa">
+      <option value="todo">Completo (voz → imágenes → video)</option>
+      <option value="voz">Solo voz</option>
+      <option value="imagenes">Solo imágenes</option>
+      <option value="render">Solo render</option>
+    </select>
+    <div class="fila" style="margin-top:12px">
+      <div style="flex:1">
+        <label>Voz</label>
+        <select id="motor-voz">
+          <option value="">config.json</option>
+          <option value="supertonic">supertonic (local, expresiva)</option>
+          <option value="edge">edge (internet)</option>
+          <option value="silencio">silencio (prueba)</option>
+        </select>
+      </div>
+      <div style="flex:1">
+        <label>Imágenes</label>
+        <select id="motor-imagen">
+          <option value="">Automático (proyecto / config.json)</option>
+          <option value="pollinations">pollinations</option>
+          <option value="sdxl_local">sdxl_local</option>
+          <option value="importadas">Imágenes aprobadas del proyecto</option>
+          <option value="placeholder">placeholder</option>
+        </select>
+      </div>
+    </div>
+    <div class="fila">
+      <div style="flex:1">
+        <label>Animación</label>
+        <select id="animacion">
+          <option value="">Automático (proyecto / config.json)</option>
+          <option value="capas">Capas y ambiente (requiere preparación)</option>
+          <option value="parallax">parallax 2.5D</option>
+          <option value="kenburns">ken burns</option>
+        </select>
+      </div>
+      <div style="flex:0 0 90px">
+        <label>Escena</label>
+        <input type="text" id="escena" placeholder="n.º">
+      </div>
+    </div>
+    <div class="fila" style="margin-top:14px">
+      <button class="sec" style="flex:1" onclick="ejecutar(false)">Producir</button>
+      <button onclick="ejecutar(true)">Rehacer todo</button>
+    </div>
+    <div class="fila">
+      <button class="peligro" onclick="detener()">Detener</button>
+      <button onclick="abrirCarpeta()">Abrir carpeta</button>
+    </div>
+
+    <div class="barra"><div id="barra-progreso"></div></div>
+    <div id="log"></div>
+
+    <h2 style="margin-top:16px">Escenas</h2>
+    <div class="grid" id="grid"></div>
+
+    <h2 style="margin-top:16px">Video final</h2>
+    <video id="player" controls poster=""></video>
+  </div>
+</main>
+<script>
+let rutaActual = null, temporizador = null;
+
+const $ = id => document.getElementById(id);
+
+async function api(ruta, cuerpo) {
+  const opt = cuerpo ? {method:'POST', headers:{'Content-Type':'application/json'},
+                        body:JSON.stringify(cuerpo)} : {};
+  const r = await fetch(ruta, opt);
+  return r.json();
+}
+
+async function cargarGuiones() {
+  const lista = await api('/api/guiones');
+  $('lista-guiones').innerHTML = '';
+  for (const g of lista) {
+    const li = document.createElement('li');
+    li.textContent = g.nombre;
+    li.onclick = () => seleccionar(g.ruta, li);
+    $('lista-guiones').appendChild(li);
+  }
+  if (lista.length) seleccionar(lista[0].ruta, $('lista-guiones').firstChild);
+}
+
+async function seleccionar(ruta, li) {
+  rutaActual = ruta;
+  document.querySelectorAll('#lista-guiones li').forEach(x => x.classList.remove('sel'));
+  if (li) li.classList.add('sel');
+  const g = await api('/api/guion?ruta=' + encodeURIComponent(ruta));
+  $('editor').value = g.contenido;
+  validar(); refrescarEscenas();
+}
+
+async function crearGuion() {
+  const tema = $('tema-nuevo').value || 'nuevo video';
+  const r = await api('/api/crear', {tema, formato:'short'});
+  await cargarGuiones();
+  const li = [...$('lista-guiones').children].find(x => x.textContent === ruta2nombre(r.ruta));
+  seleccionar(r.ruta, li);
+}
+const ruta2nombre = r => r.split(/[\\/]/).pop().replace(/\.json$/, '');
+
+async function guardar() {
+  if (!rutaActual) return alert('Selecciona un guion.');
+  await api('/api/guion', {ruta:rutaActual, contenido:$('editor').value});
+  validar(); refrescarEscenas();
+}
+
+async function validar() {
+  const r = await api('/api/validar', {contenido:$('editor').value});
+  const el = $('validacion');
+  let htmlTxt = '';
+  r.errores.forEach(e => htmlTxt += `<div class="err">✖ ${e}</div>`);
+  r.avisos.forEach(a => htmlTxt += `<div class="warn">⚠ ${a}</div>`);
+  if (!htmlTxt.length && $('editor').value.trim())
+    htmlTxt = '<div class="ok">✔ Guion válido</div>';
+  el.innerHTML = htmlTxt;
+}
+
+async function ejecutar(forzar) {
+  if (!rutaActual) return alert('Selecciona un guion.');
+  await api('/api/guion', {ruta:rutaActual, contenido:$('editor').value});
+  const cuerpo = {guion:rutaActual, etapa:$('etapa').value,
+                  motor_voz:$('motor-voz').value, motor_imagen:$('motor-imagen').value,
+                  animacion:$('animacion').value, escena:$('escena').value, forzar};
+  const r = await api('/api/ejecutar', cuerpo);
+  if (r.error) return alert(r.error);
+  if (!temporizador) temporizador = setInterval(sondear, 1500);
+}
+
+async function detener() { await api('/api/detener'); }
+
+async function abrirCarpeta() {
+  const m = await api('/api/miniaturas?guion=' + encodeURIComponent(rutaActual));
+  if (m.carpeta) await api('/api/abrir', {ruta:m.carpeta});
+}
+
+async function sondear() {
+  const e = await api('/api/estado');
+  $('estado-pill').textContent = e.corriendo ? 'produciendo…' : 'listo';
+  $('log').textContent = e.log;
+  $('log').scrollTop = $('log').scrollHeight;
+  const m = e.log.match(/render escena (\d+)|imagen (\d+)\/(\d+)|voz (\d+)\/(\d+)/);
+  let p = 0;
+  const fin = e.log.match(/LISTO|etapas solicitadas/);
+  const nums = [...e.log.matchAll(/(?:escena|imagen|voz) (\d+)\/(\d+)/g)];
+  if (fin) p = 100;
+  else if (nums.length) {
+    const ultimo = nums[nums.length - 1];
+    p = Math.round(100 * +ultimo[1] / +ultimo[2]);
+  }
+  $('barra-progreso').style.width = p + '%';
+  if (fin || !e.corriendo) {
+    clearInterval(temporizador); temporizador = null;
+    refrescarEscenas();
+  }
+}
+
+async function refrescarEscenas() {
+  if (!rutaActual) return;
+  const m = await api('/api/miniaturas?guion=' + encodeURIComponent(rutaActual));
+  const grid = $('grid');
+  grid.innerHTML = '';
+  for (const e of m.escenas) {
+    const d = document.createElement('div');
+    d.className = 'escena';
+    d.innerHTML = `<span class="num">${e.n}</span>
+      <img src="${e.url}" loading="lazy">
+      <button onclick="regenerar(${e.n})">↻</button>`;
+    grid.appendChild(d);
+  }
+  if (m.final) $('player').src = m.final + '?t=' + Date.now();
+}
+
+async function regenerar(n) {
+  $('escena').value = n;
+  await ejecutar(true);
+  $('escena').value = '';
+}
+
+$('editor').addEventListener('input', () => clearTimeout(validar._t) ||
+  (validar._t = setTimeout(validar, 600)));
+
+cargarGuiones();
+</script>
+</body>
+</html>

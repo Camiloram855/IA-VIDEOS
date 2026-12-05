@@ -1,0 +1,84 @@
+{
+  "correcciones": [
+    {
+      "escena": 6,
+      "referencia": "C:/Users/PC_WIN11/.codex/generated_images/01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb/exec-3572192d-cb68-4ba6-ba0f-90bd8fdd30c3.png",
+      "prompt": "Correct two continuity errors ONLY. Remove intact drinking glass from bedside table, leaving only amber lamp. Repair the open bedroom DOOR: it must be an ordinary SOLID dark wooden paneled door with NO glass pane and NO cracks, matching original bedroom door. Broken drinking-glass shards on floor can stay. Preserve terrified character, crying girlfriend on phone, sinister thin silhouette behind bed, all lighting, pose, portrait framing and style."
+    },
+    {
+      "escena": 7,
+      "referencia": "C:/Users/PC_WIN11/.codex/generated_images/01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb/exec-0c7a9ed1-a0ce-4a3c-b4da-68ec2edfa3e1.png",
+      "prompt": "Correct one continuity error ONLY: remove ALL intact water glasses from bedside table in real background AND from the miniature bedroom visible inside smartphone screen. Table should have amber lamp only. Glass already fell and broke earlier. Preserve EVERYTHING else exactly: phone screen with black long hand beside future protagonist shoulder, actual foreground shoulder untouched, character, girlfriend, framing, light, style. Vertical9:16."
+    },
+    {
+      "escena": 10,
+      "referencia": "C:/Users/PC_WIN11/.codex/generated_images/01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb/exec-a8174a2c-1869-492f-9be7-4bf3e1ec5308.png",
+      "prompt": "Correct ONLY one background continuity error: remove the intact drinking glass visible at very top beside amber lamp. This glass already broke earlier, no intact glass can remain. Fill its area seamlessly with existing room background. Preserve EXACTLY the unsettling pale smiling face under bed, hand, pose, all bed textures, lamp, framing, cinematic lighting, 9:16 vertical canvas. Do not change anything else."
+    },
+    {
+      "escena": 6,
+      "referencia": "C:/Users/PC_WIN11/.codex/generated_images/01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb/exec-7156c926-5be6-40f5-b71a-6723c8c7bb66.png",
+      "prompt": "Change ONLY the position of the solid dark wooden bedroom door in upper right background. Swing that door WIDE OPEN, leaf to the right, revealing a pitch black hallway through its frame. It MUST be OPEN, not closed, because door opened earlier in story. Door is solid wood without glass. Preserve exactly protagonist, crying girlfriend phone, sinister figure behind bed, lamp only on table, glass shards on floor, composition and vertical canvas. No other changes."
+    },
+    {
+      "escena": 9,
+      "referencia": "C:/Users/PC_WIN11/.codex/generated_images/01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb/exec-7cee587f-2c59-4294-85e6-103be10d5ac6.png",
+      "prompt": "Remove ONLY all intact drinking glasses: remove glass beside lamp on left real nightstand and remove miniature glass beside lamp INSIDE phone screen. Fill seamlessly with existing tabletop. Drinking glass already broke earlier. Preserve all else: real protagonist STANDING, future self KNEELING in phone, girlfriend inset, bedroom, open door, lighting, 9:16 composition. No other changes."
+    },
+    {
+      "escena": 11,
+      "referencia": "C:/Users/PC_WIN11/.codex/generated_images/01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb/exec-ab19f6a7-6e5d-49fc-87b5-7bd6c7d8e46d.png",
+      "prompt": "Remove ONLY intact drinking glass beside amber lamp on left nightstand. Fill with matching empty tabletop; lamp remains. Glass already broke earlier. Preserve exactly character fear, BLACK dead phone screen, bed, empty dark space below bed, open background door, light, 9:16 composition. No other changes."
+    },
+    {
+      "escena": 12,
+      "prompt": "Precise object removal only. Remove the clear drinking glass of water from the wooden bedside table in lower left, leaving the amber capsule lamp alone. Glass broke earlier in story. Fill its former spot seamlessly with bare tabletop. Keep ALL other elements exactly: same character and black phone, OPEN high window overlooking street below, OPEN doorway with threatening tall silhouette in hall, bed and room lighting, portrait 9:16 canvas. No other changes."
+    }
+  ],
+  "seleccion": [
+    {
+      "escena": 2,
+      "origen": "C:\\Users\\PC_WIN11\\.codex\\generated_images\\01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb\\exec-f0cc10a3-7b0d-4636-835d-f6c016fb603d.png"
+    },
+    {
+      "escena": 3,
+      "origen": "C:\\Users\\PC_WIN11\\.codex\\generated_images\\01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb\\exec-6502313a-994e-4597-aa03-8fc725c8c7a7.png"
+    },
+    {
+      "escena": 4,
+      "origen": "C:\\Users\\PC_WIN11\\.codex\\generated_images\\01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb\\exec-d3174f9a-b058-48f4-bca1-33d3362a4254.png"
+    },
+    {
+      "escena": 5,
+      "origen": "C:\\Users\\PC_WIN11\\.codex\\generated_images\\01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb\\exec-3d665038-3e14-4d5a-a661-7534a9d05962.png"
+    },
+    {
+      "escena": 6,
+      "origen": "C:\\Users\\PC_WIN11\\.codex\\generated_images\\01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb\\exec-7abc5f13-499b-4b34-a6c9-1132236aa431.png"
+    },
+    {
+      "escena": 7,
+      "origen": "C:\\Users\\PC_WIN11\\.codex\\generated_images\\01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb\\exec-f19aadf7-761e-461d-b0fd-2e726c64fd36.png"
+    },
+    {
+      "escena": 8,
+      "origen": "C:\\Users\\PC_WIN11\\.codex\\generated_images\\01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb\\exec-517d97c8-dbd5-4ae2-9a88-c391e82c2999.png"
+    },
+    {
+      "escena": 9,
+      "origen": "C:\\Users\\PC_WIN11\\.codex\\generated_images\\01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb\\exec-c8d6f359-9094-4778-82ce-6dc966dfa930.png"
+    },
+    {
+      "escena": 10,
+      "origen": "C:\\Users\\PC_WIN11\\.codex\\generated_images\\01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb\\exec-ecdfa8cb-4c72-4061-b86c-32c835e558f3.png"
+    },
+    {
+      "escena": 11,
+      "origen": "C:\\Users\\PC_WIN11\\.codex\\generated_images\\01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb\\exec-f6e8f1f5-3b6e-4b57-944c-a6ea21182cd7.png"
+    },
+    {
+      "escena": 12,
+      "origen": "C:\\Users\\PC_WIN11\\.codex\\generated_images\\01a1d5b4-68bd-77c1-8ae8-5ae13b2bd4eb\\exec-bc65d202-1669-4a93-93fe-2982953ad3e4.png"
+    }
+  ]
+}

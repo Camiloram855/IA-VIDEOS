@@ -1,0 +1,46 @@
+{
+  "titulo": "Baby Blue: no mires atrás",
+  "formato": "short",
+  "escenas": [
+    {
+      "texto": "Imagina que estás en casa, completamente solo. En internet viste una historia: si dices «Baby Blue» tres veces frente al espejo, aparece un bebé.",
+      "archivo_imagen": "assets/baby-blue/01.png",
+      "movimiento": "zoom_in"
+    },
+    {
+      "texto": "Te parece una tontería. Así que entras al baño, cierras la puerta y te plantas frente al espejo.",
+      "archivo_imagen": "assets/baby-blue/02.png",
+      "movimiento": "zoom_in"
+    },
+    {
+      "texto": "Baby Blue. Baby Blue. Baby Blue.",
+      "archivo_imagen": "assets/baby-blue/03.png",
+      "movimiento": "zoom_in"
+    },
+    {
+      "texto": "No pasa nada. Te ríes. Pero entonces escuchas un llanto dentro del lavamanos.",
+      "archivo_imagen": "assets/baby-blue/04.png",
+      "movimiento": "pan_der"
+    },
+    {
+      "texto": "Bajas la mirada. Está vacío. Cuando vuelves a levantarla, tu reflejo sostiene un bebé. Tus brazos siguen vacíos.",
+      "archivo_imagen": "assets/baby-blue/05.png",
+      "movimiento": "zoom_in"
+    },
+    {
+      "texto": "Intentas abrir la puerta. No se mueve. El espejo empieza a empañarse desde el otro lado.",
+      "archivo_imagen": "assets/baby-blue/06.png",
+      "movimiento": "pan_izq"
+    },
+    {
+      "texto": "Una mano diminuta limpia el cristal. Detrás de ti, una mujer susurra: «Devuélveme a mi bebé».",
+      "archivo_imagen": "assets/baby-blue/07.png",
+      "movimiento": "zoom_in"
+    },
+    {
+      "texto": "Y ahora sientes algo en tus brazos. ¿Miras al bebé o te giras hacia la voz? Tú decides cómo continúa.",
+      "archivo_imagen": "assets/baby-blue/08.png",
+      "movimiento": "zoom_out"
+    }
+  ]
+}

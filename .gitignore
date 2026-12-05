@@ -1,0 +1,24 @@
+# Entornos y caches locales
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+
+# Credenciales y configuracion privada
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.codex/
+
+# Producciones y archivos temporales
+salida/
+/*.mp4
+*.log
+*.tmp
+Thumbs.db
+.DS_Store

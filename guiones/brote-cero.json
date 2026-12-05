@@ -1,0 +1,19 @@
+{
+  "titulo": "Brote cero: la llamada",
+  "formato": "largo",
+  "personaje": "@canibal_gamer",
+  "motor_imagen": "importadas",
+  "descripcion": "Piloto de ficción animada. Una alerta, una llamada sin respuesta y una decisión al otro lado de la puerta. Imágenes y voz generadas con IA.",
+  "etiquetas": ["ficción", "animación", "brote cero"],
+  "aviso_ia": true,
+  "genero_musica": "tension",
+  "escenas": [
+    {"texto": "Imagina que la alerta llega a tu teléfono... y las sirenas empiezan antes de que termines de leer.", "imagen": "The protagonist sits at his bedroom desk staring anxiously at a glowing phone, distant smoke beyond the window.", "archivo_imagen": "assets/brote-cero/01.png", "emocion": "sorpresa", "plano": "medio", "movimiento": "zoom_in", "sfx": "impacto", "pausa": 0.15},
+    {"texto": "Te acercas a la ventana. La avenida está vacía, pero las luces rojas ya se reflejan en tu habitación.", "imagen": "The protagonist cautiously closes a curtain, rainy glass reflecting emergency lights on the empty avenue below.", "archivo_imagen": "assets/brote-cero/02.png", "emocion": "tension", "plano": "general", "movimiento": "pan_der", "sfx": "ninguno", "pausa": 0.1},
+    {"texto": "Preparas una mochila: agua, una linterna, el botiquín. Tus manos se mueven rápido... hasta que ves la foto.", "imagen": "The protagonist packs water, flashlight, first aid and a folded map into a charcoal backpack on the floor.", "archivo_imagen": "assets/brote-cero/03.png", "emocion": "urgencia", "plano": "cenital", "movimiento": "zoom_in", "sfx": "ninguno", "pausa": 0.15},
+    {"texto": "Tu familia está al otro lado de la ciudad. Llamas una vez. Luego otra. Nadie responde.", "imagen": "The protagonist holds a phone against his ear and a small family photograph, worried eyes in blue and red light.", "archivo_imagen": "assets/brote-cero/04.png", "emocion": "tension", "plano": "primer_plano", "movimiento": "zoom_in", "sfx": "latido", "pausa": 0.3},
+    {"texto": "Entonces escuchas tres golpes. No vienen de la calle. Vienen de tu puerta. La llamada sigue sonando.", "imagen": "The protagonist freezes with backpack on in the hallway, facing a closed apartment door with a shadow beneath it.", "archivo_imagen": "assets/brote-cero/05.png", "emocion": "tension", "plano": "general", "movimiento": "pan_izq", "sfx": "impacto", "pausa": 0.3},
+    {"texto": "Apagas la linterna y contienes el aliento. Por primera vez, deseas que el teléfono deje de sonar.", "imagen": "The protagonist crouches in a dark hallway, cream hand switching off a flashlight, phone dim beside him.", "archivo_imagen": "assets/brote-cero/06.png", "emocion": "tension", "plano": "medio", "movimiento": "zoom_in", "sfx": "latido", "pausa": 0.3},
+    {"texto": "Los golpes se detienen. Ahora llega un mensaje de tu hermana: no abras. Pero alguien acaba de usar tu llave.", "imagen": "Extreme close-up of the apartment door lock turning, protagonist blurred in background watching in fear, narrow amber light.", "archivo_imagen": "assets/brote-cero/07.png", "emocion": "cierre", "plano": "detalle", "movimiento": "zoom_in", "sfx": "riser", "pausa": 0.4}
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "titulo": "La noticia: versión animada y revisada",
+  "formato": "largo",
+  "personaje": "@canibal_gamer",
+  "motor_imagen": "importadas",
+  "aviso_ia": true,
+  "descripcion": "Versión revisada con autorización del usuario: redacción oral, pausas más cortas y animación por capas.",
+  "genero_musica": "tension",
+  "escenas": [
+    {
+      "texto": "Imagina que estás en tu cuarto, acostado, viendo este video en el celular.",
+      "texto_literal": true,
+      "capitulo": 1,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 1",
+      "archivo_imagen": "assets/la-noticia/01.png",
+      "emocion": "neutral",
+      "plano": "general",
+      "movimiento": "zoom_in",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06,
+      "capas": {
+        "fondo": "assets/animacion/cama-fondo.png",
+        "sujeto": "assets/animacion/cama-personaje.png",
+        "caja": [
+          0.2,
+          0.28,
+          0.63,
+          0.57
+        ],
+        "tipo": "respirar"
+      }
+    },
+    {
+      "texto": "De repente, empiezan a llegarte notificaciones. Una tras otra.",
+      "texto_literal": true,
+      "capitulo": 1,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 2",
+      "archivo_imagen": "assets/la-noticia/02.png",
+      "emocion": "sorpresa",
+      "plano": "detalle",
+      "movimiento": "pan_der",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06,
+      "ambiente": "notificaciones"
+    },
+    {
+      "texto": "Abres las redes sociales. Todas hablan de una noticia aterradora: ¡la gente se está convirtiendo en caníbal!",
+      "texto_literal": true,
+      "capitulo": 1,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 3",
+      "archivo_imagen": "assets/brote-cero/01.png",
+      "emocion": "sorpresa",
+      "plano": "medio",
+      "movimiento": "zoom_out",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06
+    },
+    {
+      "texto": "Ves videos de personas atacándose en las calles, hospitales colapsados y policías huyendo de algo que parece imposible.",
+      "texto_literal": true,
+      "capitulo": 1,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 4",
+      "archivo_imagen": "assets/la-noticia/03.png",
+      "emocion": "urgencia",
+      "plano": "general",
+      "movimiento": "pan_izq",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06,
+      "ambiente": "lluvia"
+    },
+    {
+      "texto": "Al principio, piensas que es una broma. Hasta que escuchas un grito al otro lado de la ventana.",
+      "texto_literal": true,
+      "capitulo": 1,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 5",
+      "archivo_imagen": "assets/brote-cero/02.png",
+      "emocion": "tension",
+      "plano": "medio",
+      "movimiento": "zoom_in",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06,
+      "ambiente": "lluvia"
+    },
+    {
+      "texto": "Pero tú no eres cualquier persona. Viste todas las temporadas de The Walking Dead y te pasaste casi todos los juegos de Resident Evil. ¡Llevas años preparándote para este momento!",
+      "texto_literal": true,
+      "capitulo": 2,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 6",
+      "archivo_imagen": "assets/la-noticia/04.png",
+      "emocion": "neutral",
+      "plano": "general",
+      "movimiento": "pan_der",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06
+    },
+    {
+      "texto": "Sabes que necesitas agua, comida y medicamentos. Y, sobre todo, evitar que te muerdan.",
+      "texto_literal": true,
+      "capitulo": 2,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 7",
+      "archivo_imagen": "assets/brote-cero/03.png",
+      "emocion": "neutral",
+      "plano": "cenital",
+      "movimiento": "zoom_out",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06
+    },
+    {
+      "texto": "Por primera vez, tantas horas jugando videojuegos parecen servir para algo. Pero entonces te acuerdas de algo.",
+      "texto_literal": true,
+      "capitulo": 2,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 8",
+      "archivo_imagen": "assets/la-noticia/04.png",
+      "emocion": "neutral",
+      "plano": "medio",
+      "movimiento": "pan_izq",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06
+    },
+    {
+      "texto": "Tu familia. Las personas que más quieres están al otro lado de la ciudad.",
+      "texto_literal": true,
+      "capitulo": 3,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 9",
+      "archivo_imagen": "assets/brote-cero/04.png",
+      "emocion": "tension",
+      "plano": "primer_plano",
+      "movimiento": "zoom_in",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06
+    },
+    {
+      "texto": "Intentas llamarlas. Una vez, dos veces, tres veces. Nadie contesta.",
+      "texto_literal": true,
+      "capitulo": 3,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 10",
+      "archivo_imagen": "assets/brote-cero/04.png",
+      "emocion": "tension",
+      "plano": "medio",
+      "movimiento": "pan_der",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06
+    },
+    {
+      "texto": "Les escribes por WhatsApp, pero los mensajes se quedan con un solo chulito.",
+      "texto_literal": true,
+      "capitulo": 3,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 11",
+      "archivo_imagen": "assets/la-noticia/05.png",
+      "emocion": "tension",
+      "plano": "detalle",
+      "movimiento": "zoom_out",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06,
+      "ambiente": "notificaciones"
+    },
+    {
+      "texto": "Miras por la ventana. Columnas de humo se elevan entre los edificios y las sirenas no dejan de sonar.",
+      "texto_literal": true,
+      "capitulo": 3,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 12",
+      "archivo_imagen": "assets/brote-cero/02.png",
+      "emocion": "tension",
+      "plano": "general",
+      "movimiento": "pan_izq",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06,
+      "ambiente": "lluvia"
+    },
+    {
+      "texto": "Y, de repente, se va la luz.",
+      "texto_literal": true,
+      "capitulo": 3,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 13",
+      "archivo_imagen": "assets/la-noticia/06.png",
+      "emocion": "sorpresa",
+      "plano": "medio",
+      "movimiento": "zoom_in",
+      "sfx": "latido",
+      "pausa": 0.16,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06
+    },
+    {
+      "texto": "Ahora tienes dos opciones: quedarte dentro, asegurar la puerta y esperar a que todo se calme;",
+      "texto_literal": true,
+      "capitulo": 4,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 14",
+      "archivo_imagen": "assets/brote-cero/05.png",
+      "emocion": "tension",
+      "plano": "general",
+      "movimiento": "pan_der",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06
+    },
+    {
+      "texto": "o salir a unas calles llenas de infectados para encontrar a tu familia.",
+      "texto_literal": true,
+      "capitulo": 4,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 15",
+      "archivo_imagen": "assets/la-noticia/07.png",
+      "emocion": "urgencia",
+      "plano": "general",
+      "movimiento": "zoom_out",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06,
+      "ambiente": "lluvia"
+    },
+    {
+      "texto": "Sabes que, en las películas, quien sale sin un plan suele ser el primero en morir. Pero cada minuto que pasa podría ser decisivo.",
+      "texto_literal": true,
+      "capitulo": 4,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 16",
+      "archivo_imagen": "assets/brote-cero/06.png",
+      "emocion": "tension",
+      "plano": "medio",
+      "movimiento": "pan_izq",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06
+    },
+    {
+      "texto": "Agarras una mochila, una linterna y lo poco que tienes para defenderte.",
+      "texto_literal": true,
+      "capitulo": 4,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 17",
+      "archivo_imagen": "assets/brote-cero/03.png",
+      "emocion": "urgencia",
+      "plano": "cenital",
+      "movimiento": "zoom_in",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06
+    },
+    {
+      "texto": "Estás a punto de abrir la puerta cuando escuchas algo.",
+      "texto_literal": true,
+      "capitulo": 4,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 18",
+      "archivo_imagen": "assets/la-noticia/08.png",
+      "emocion": "tension",
+      "plano": "detalle",
+      "movimiento": "pan_der",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06
+    },
+    {
+      "texto": "Tres golpes. Toc, toc, toc.",
+      "texto_literal": true,
+      "capitulo": 4,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 19",
+      "archivo_imagen": "assets/brote-cero/05.png",
+      "emocion": "tension",
+      "plano": "general",
+      "movimiento": "zoom_out",
+      "sfx": "latido",
+      "pausa": 0.16,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06
+    },
+    {
+      "texto": "Alguien susurra desde el otro lado: «Por favor, ayúdame».",
+      "texto_literal": true,
+      "capitulo": 4,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 20",
+      "archivo_imagen": "assets/la-noticia/08.png",
+      "emocion": "tension",
+      "plano": "detalle",
+      "movimiento": "pan_izq",
+      "sfx": "ninguno",
+      "pausa": 0.04,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06
+    },
+    {
+      "texto": "Miras por la mirilla. Es tu vecino, pero tiene sangre alrededor de la boca.",
+      "texto_literal": true,
+      "capitulo": 4,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 21",
+      "archivo_imagen": "assets/la-noticia/09.png",
+      "emocion": "tension",
+      "plano": "primer_plano",
+      "movimiento": "zoom_in",
+      "sfx": "latido",
+      "pausa": 0.16,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06,
+      "capas": {
+        "fondo": "assets/animacion/vecino-fondo.png",
+        "sujeto": "assets/animacion/vecino-personaje.png",
+        "caja": [
+          0.225,
+          0.04,
+          0.48,
+          0.96
+        ],
+        "tipo": "temblor"
+      }
+    },
+    {
+      "texto": "Esta es tu primera decisión en el apocalipsis: ¿abres la puerta o te quedas en silencio?",
+      "texto_literal": true,
+      "capitulo": 5,
+      "imagen": "Approved cinematic illustration for the original narrative, shot 22",
+      "archivo_imagen": "assets/brote-cero/06.png",
+      "emocion": "cierre",
+      "plano": "medio",
+      "movimiento": "pan_der",
+      "sfx": "ninguno",
+      "pausa": 0.16,
+      "pausa_voz": 0,
+      "velocidad_voz": 1.06
+    }
+  ],
+  "ajustes": {
+    "pausa_entre_escenas": 0.18,
+    "transiciones": {
+      "duracion": 0.18,
+      "tipos": [
+        "fade"
+      ]
+    },
+    "voz": {
+      "supertonic": {
+        "recortar_silencios": true
+      }
+    },
+    "animacion": {
+      "motor": "capas",
+      "kenburns": {
+        "zoom": 0.055,
+        "supermuestreo": 2
+      }
+    },
+    "musica": {
+      "volumen": 0.11
+    },
+    "audio": {
+      "volumen_sfx": 0.25
+    }
+  }
+}

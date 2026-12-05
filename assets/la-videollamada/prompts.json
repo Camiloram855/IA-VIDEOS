@@ -1,0 +1,55 @@
+{
+  "motor": "image_gen integrado",
+  "referencia": "assets/la-videollamada/01.png",
+  "base": "Use case: illustration-story. Create ONE cinematic polished 2D horror illustration, VERTICAL 9:16 portrait composition, full bleed, no panels, no captions or watermark. Preserve reference character exactly: young adult chibi with round cream face, oval black eyes, backward black cap with red underside, black zip hoodie with red lining and white cords, charcoal cargo trousers, gray-white sneakers. Rich hand-inked contours and painterly cel shading, believable detailed environment, cold teal moonlight and small amber bedside lamp, psychological terror without gore. Key action centered with lower 15% quiet for subtitles. ",
+  "escenas": [
+    {
+      "archivo": "01.png",
+      "prompt": "SCENE 01 establishing shot. Reference image is for protagonist identity and illustration style, adapt its bedroom into a coherent new bedroom for THIS story. Fixed room geography: bed against left wall with dark teal duvet, slim wooden bedside table with amber capsule lamp and clear drinking glass of water, window with blinds on left wall, ONE closed dark wooden door on far right wall leading to hallway. Protagonist seated on edge of bed at midnight on video call with girlfriend, relaxed but noticing her concern. Hold phone angled so screen can show her face: young adult cartoon woman with shoulder-length brown hair and burgundy sweater. Phone is a normal size, no readable labels. Door firmly CLOSED, nobody behind protagonist yet, NO monsters, no baby or bathroom. Cinematic medium wide shot in portrait 9:16, background layout legible."
+    },
+    {
+      "archivo": "02.png",
+      "prompt": "SCENE 02. New side-angle medium shot in SAME reference bedroom. Seated protagonist turns head and upper body away from phone to stare at the CLOSED dark wooden door, baffled and tense, phone still in his hand its back facing viewer. Closed door prominently framed in background. Bed dark teal, amber capsule lamp and intact water glass on bedside table. Absolutely nobody in room besides him, no monster yet. Vary camera angle from reference, don't repeat establishing composition."
+    },
+    {
+      "archivo": "03.png",
+      "prompt": "SCENE 03. Intentional FUTURE CAMERA IMAGE paradox: over-the-shoulder extreme close-up of protagonist holding a smartphone toward himself, screen facing viewer. Phone fills half of frame. The main video feed on phone shows SELF CAMERA protagonist's face with the SAME bedroom door behind him WIDE OPEN into black hallway. Tiny inset contains worried brown-haired girlfriend burgundy sweater. Beyond phone in real background the EXACT SAME physical door is fully CLOSED. Keep both door states legible, real closed background door and open door only on phone. No text or timestamps, simple call icons. This is deliberate supernatural contradiction, not normal reflection."
+    },
+    {
+      "archivo": "04.png",
+      "prompt": "SCENE 04. Wide suspenseful view SAME bedroom. The wooden door is now PARTIALLY OPEN on its own to empty pitch dark hallway, brass knob and thin wedge of darkness visible. Protagonist on edge of bed freezes, looking at opening door, phone in hand. Intact water glass on edge of bedside table clearly visible beside amber lamp, NO broken glass yet. Keep bed/window/table/door consistent with reference, deep shadows, no creature visible."
+    },
+    {
+      "archivo": "05.png",
+      "prompt": "SCENE 05. Unique dramatic floor-level close-up of clear water glass falling from SAME wooden bedside table next to amber capsule lamp. Depict single moment glass just strikes wooden floor beside teal rug, small transparent shards and water splashing, one falling glass not duplicates. Protagonist frightened in background sitting at bed edge with phone. Focus on impact and splash. Door in background OPEN. Realistic gravity, no hands touching glass, no monster."
+    },
+    {
+      "archivo": "06.png",
+      "prompt": "SCENE 06. New tight three-quarter shot of frightened protagonist holding phone in front of face. Visible screen shows same girlfriend: young adult cartoon woman shoulder-length brown hair burgundy sweater crying in fear. Behind protagonist's bed, a barely discernible tall unnaturally thin dark humanoid silhouette appears in deep shadow near headboard. Keep silhouette subtle, don't reveal face. Teal duvet, amber capsule lamp, window blind blue light, SAME reference bedroom. Door now open, glass already broken if floor visible."
+    },
+    {
+      "archivo": "07.png",
+      "prompt": "SCENE 07. Future camera image paradox, close-up phone held in protagonist's cream hand. Phone main feed shows protagonist's frightened face AND an unnaturally LONG dark hand reaching beside his shoulder, thin elongated fingers hovering. Tiny girlfriend inset. In real foreground we see protagonist's actual black hoodie shoulder beside phone and it is visibly EMPTY and untouched. Supernatural hand exists ONLY on phone screen, not outside it. Clear physical separation phone versus reality, phone normal anatomy. Same bedroom reflected camera feed, open door, cold cyan light, no words."
+    },
+    {
+      "archivo": "08.png",
+      "prompt": "SCENE 08. Dynamic full body shot protagonist having rushed from bed, braking abruptly just inside OPEN bedroom doorway, leaning backward, one hand holds phone firmly. In dark hallway beyond door an impossibly long human shadow crosses sideways on opposite wall, stretched limbs, source hidden. Camera from room toward door, bed teal duvet and amber lit nightstand behind to left, broken water glass small shards on floor away from his feet. Same dark paneled door and brass knob as reference. Do not depict him calmly seated. Psychological horror no gore."
+    },
+    {
+      "archivo": "09.png",
+      "prompt": "SCENE 09. Future CAMERA image paradox: real protagonist STANDING UPRIGHT beside same bed, visible from back three-quarter angle down to knees, startled while looking at his phone. Camera close enough that phone screen clearly shows his own future self KNEELING on floor beside teal bed, leaning toward space underneath, NOT standing. Main screen future self seen in slightly wide angle like impossible camera; tiny girlfriend inset. Actual protagonist remains visibly standing, room geography coherent. Bed same dark teal blanket, amber capsule lamp, door open. No monster revealed yet."
+    },
+    {
+      "archivo": "10.png",
+      "prompt": "SCENE 10. Horror reveal, cinematic floor-level view looking into the dark space UNDER SAME bed with dark teal duvet hanging over upper frame and same wooden floor beside teal rug. A gaunt pale supernatural humanoid lies on its SIDE under bed, only its narrow face and one hand discernible. Wide unblinking dark eyes and deeply unsettling restrained closed-mouth smile, not clown, no gore, no exaggerated teeth. The thing stares directly toward viewer as if waiting. Low clearance claustrophobic, long darkness behind it, fine dust and tiny streak of cold light, focus on face. Protagonist need not be visible in this reverse POV shot."
+    },
+    {
+      "archivo": "11.png",
+      "prompt": "SCENE 11. Very tight expressive portrait of SAME protagonist standing rigid beside bed, looking down at his phone's COMPLETELY BLACK switched-off screen, screen angled to viewer. Frightened face with wide black oval eyes and small open mouth, cold sweat. No girlfriend or UI on black screen. Behind him bed edge and darkness under bed are ominous but creature not clearly visible. Amber capsule lamp weak side illumination, blue moonlight. Same bedroom, open door out of focus. No words, no speech bubbles."
+    },
+    {
+      "archivo": "12.png",
+      "prompt": "SCENE 12. Final wide vertical shot showing TWO possible exits in SAME room, no panels. Protagonist stands tense in center room holding dead black phone. Left wall WINDOW now OPEN with blinds raised; high viewpoint through opening shows street and sidewalk about one story below, second-floor apartment, clearly an unsafe drop not ground floor. Right rear SAME dark wooden DOOR wide OPEN, ominous tall slender human shadow stands motionless in hallway partly blocking path. Bed with teal duvet and amber nightstand between routes in foreground/side, keep room consistent reference. Character looking indecisively between exits, not climbing yet, no action resolved. Suspenseful balanced composition, lower subtitle space quiet."
+    }
+  ]
+}

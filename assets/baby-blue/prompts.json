@@ -1,0 +1,39 @@
+{
+  "base": "Create a single VERTICAL 9:16 portrait illustration for a horror short. Reference image is ONLY character identity and polished cinematic 2D ink/cel shading style, NOT its scene. Same young adult chibi protagonist: cream round head, black oval eyes, backward black cap red underside, black hoodie red lining and white cords, gray cargo pants. Atmospheric psychological horror with deep teal shadows, weak sickly overhead light, detailed environments, strong silhouettes, readable action. No text, no captions, no panels, no watermark, no gore. Keep essential action in central 70% and bottom 18% quiet for subtitles. ",
+  "referencia_personaje": "assets/la-noticia/01.png",
+  "referencia_bano": "assets/baby-blue/02.png",
+  "escenas": [
+    {
+      "archivo": "01.png",
+      "prompt": "SCENE 1: Alone at home at midnight, seated on edge of bed looking skeptically at smartphone. Phone casts cold blue light on face, one small warm bedside lamp, open bedroom doorway reveals a long dark empty hallway. Window outside shows ordinary sleeping neighborhood, NO apocalypse or fires. Slight amused expression, ominous negative space beyond doorway. Frame includes face, phone, doorway."
+    },
+    {
+      "archivo": "02.png",
+      "prompt": "SCENE 2: Bathroom establishing shot from behind protagonist at sink, empty hands on basin sides. Tall rectangular dark metal framed mirror over white porcelain sink, tarnished chrome faucet, aged pale green tiles, closed dark wooden bathroom door reflected behind. In mirror his ordinary matching reflection has a skeptical small smile; NO baby, NO ghost yet. Vertical cinematic composition, coherent mirror geometry, overhead fluorescent weak light, deep teal corners."
+    },
+    {
+      "archivo": "03.png",
+      "prompt": "SCENE 3: Same bathroom pale green aged tiles, rectangular dark metal framed mirror over white porcelain sink and tarnished faucet, weak fluorescent overhead. Tight over shoulder shot of protagonist facing own NORMAL matching reflection, mouth slightly open speaking name, expression confident but wary. Glass clean, hands empty, no baby and no ghost. Extreme atmospheric shadows yet clear face, mirror reflection correctly oriented."
+    },
+    {
+      "archivo": "04.png",
+      "prompt": "SCENE 4, unique new shot: protagonist bends down anxiously toward the EMPTY porcelain sink, listening to an impossible baby cry from the drain. Camera high three-quarter side angle prominently shows completely empty sink bowl, dry drain, turned OFF tarnished chrome faucet and his confused face leaning close. Mirror only partial upper background, normal reflection if visible. Both hands support himself on sink rim. NO baby, no ghost yet. Same bathroom as reference 2, same green tiles, accessories and light. Strong sinister atmosphere."
+    },
+    {
+      "archivo": "05.png",
+      "prompt": "SCENE 5, supernatural contradiction, unique new shot: wide over-the-shoulder view of protagonist before the same bathroom mirror. Real protagonist in left foreground from rear three-quarter angle has BOTH EMPTY HANDS visibly spread apart at waist level in shock, palms up, absolutely nothing between them. Mirror in upper right clearly shows his reflected face shocked and reflected arms HOLDING a small sleeping unharmed baby swaddled in a pale BLUE blanket. Baby exists ONLY INSIDE THE MIRROR. Show the whole boundary/frame of mirror so distinction is readable. Sink and tarnished faucet anchor mirror geometry. No other people or ghosts. This intentional impossible reflection is central to story. Same green tiled bathroom and same character reference. Vertical cinematic horror, dim cold cyan light and ominous corners, clean silhouettes."
+    },
+    {
+      "archivo": "06.png",
+      "prompt": "SCENE 6: unique reverse-angle shot inside SAME bathroom. Protagonist beside dark wooden CLOSED bathroom door desperately pulls its tarnished brass doorknob with both hands, braced stance, looking frightened at the door. Correctly attached handle, door solid and shut. On side wall in background, same metal framed mirror and white sink are visible in three-quarter perspective. Mirror is starting to cloud with unnatural fog from within. NO baby, NO ghost visible in this shot. Same aged green square tiles and sickly fluorescent lighting. Diagonal composition communicates being trapped, detailed shadowed ceiling and floor. Face and action clear."
+    },
+    {
+      "archivo": "07.png",
+      "prompt": "SCENE 7: unique tight cinematic shot focused on same dark metal framed bathroom mirror now heavily fogged. One SMALL CHILD-SIZED HANDPRINT has wiped a clear patch in condensation at center, with fine trails of water. No disembodied flesh hand, just the print in fog. Through mist around patch, terrified face of SAME protagonist faintly reflected; directly BEHIND him a tall maternal ghost silhouette with long black hair and faded gray dress barely materializes in deep darkness. Ghost only reflected and indistinct, no duplicate protagonist outside mirror, no gore. Pale green aged tiles around mirror, low cold cyan illumination, strong threatening composition. Handprint sharp, ghost subtle but visibly frightening. No writing on mirror."
+    },
+    {
+      "archivo": "08.png",
+      "prompt": "SCENE 8 FINAL: unique medium frontal three-quarter portrait of SAME protagonist inside SAME aged green tiled bathroom, shocked and frozen, looking DOWN at small unharmed sleeping baby now physically in his real arms, wrapped securely in pale blue blanket. His cream round face and black oval eyes clearly terrified. Behind his shoulder, tall spectral mother in faded gray dress and long black hair stands out of focus in darkness near CLOSED dark wooden door; facial details hidden in hair, subtle spectral rim light, no gore. Small part of white sink and dark metal mirror at side gives continuity. Baby occupies center of picture above subtitle margin. Cinematic depth, cold teal horror lighting, readable protagonist, oppressive room."
+    }
+  ]
+}

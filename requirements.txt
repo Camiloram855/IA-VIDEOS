@@ -1,0 +1,14 @@
+# Básico del estudio (Python 3.11 a 3.13 en .venv)
+requests
+pillow
+edge-tts
+numpy
+
+# Motor sdxl_local + parallax (mapas de profundidad) — en .venv-ml con Python 3.12,
+# porque PyTorch no soporta versiones más nuevas. Instala así:
+#   py -3.12 -m venv .venv-ml
+#   .venv-ml\Scripts\pip install torch --index-url https://download.pytorch.org/whl/cu126
+#   .venv-ml\Scripts\pip install transformers accelerate safetensors diffusers
+#
+# Voz expresiva local (motor "supertonic") también corre en .venv-ml:
+#   .venv-ml\Scripts\pip install supertonic faster-whisper "av<15"

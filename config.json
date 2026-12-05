@@ -1,0 +1,95 @@
+{
+  "idioma": "es",
+  "fps": 30,
+  "pausa_entre_escenas": 0.55,
+
+  "formatos": {
+    "short": { "w": 1080, "h": 1920 },
+    "largo": { "w": 1920, "h": 1080 }
+  },
+
+  "voz": {
+    "motor": "supertonic",
+    "nombre": "es-CO-SalomeNeural",
+    "velocidad": "+8%",
+    "tono": "+0Hz",
+    "supertonic": { "voz": "F2", "idioma": "es" },
+    "por_emocion": {
+      "neutral":  { "velocidad": "+8%",  "tono": "+0Hz" },
+      "tension":  { "velocidad": "+6%",  "tono": "-2Hz" },
+      "urgencia": { "velocidad": "+14%", "tono": "+2Hz" },
+      "calma":    { "velocidad": "+0%",  "tono": "+0Hz" },
+      "sorpresa": { "velocidad": "+10%", "tono": "+4Hz" },
+      "cierre":   { "velocidad": "+4%",  "tono": "-1Hz" }
+    }
+  },
+
+  "imagenes": {
+    "motor": "sdxl_local",
+    "estilo": "flat 2D cartoon illustration, comic storyboard style, chibi proportions with a big round head and simple dot eyes, bold thick black outlines, clean cel shading, muted moody color palette, cinematic lighting, expressive body language, high detail, no text, no watermark",
+    "estilo_extra": "",
+    "negativo": "character sheet, model sheet, multiple panels, labels, captions, text, letters, white background, watermark, logo, headphones, blue jeans, blurry, deformed hands, extra fingers, gore, blood",
+    "semilla": 1234,
+    "pollinations": {
+      "modelo": "flux",
+      "ancho": 704,
+      "alto": 1280,
+      "intentos": 5,
+      "timeout": 170,
+      "pausa_minima": 15.0,
+      "recorte_marca_agua": 0.07
+    },
+    "sdxl": {
+      "modelo": "stabilityai/stable-diffusion-xl-base-1.0",
+      "pasos": 25,
+      "guidance": 6.5,
+      "ipadapter": { "activar": true, "escala": 0.5 },
+      "resolucion_generacion": {
+        "short": [704, 1280],
+        "largo": [1280, 704]
+      }
+    }
+  },
+
+  "animacion": {
+    "motor": "kenburns",
+    "kenburns": { "zoom": 0.12, "supermuestreo": 3 },
+    "parallax": { "amplitud": 34.0, "zoom": 0.06, "escala_calculo": 0.5 }
+  },
+
+  "transiciones": {
+    "activar": true,
+    "duracion": 0.45,
+    "tipos": ["fade", "smoothleft", "fadeblack", "circleopen", "wipeup", "smoothup"]
+  },
+
+  "subtitulos": {
+    "activar": true,
+    "fuente": "Poppins",
+    "palabras_por_bloque": 3,
+    "tamano": { "short": 78, "largo": 54 },
+    "margen_inferior": { "short": 460, "largo": 70 },
+    "color": "&H00FFFFFF",
+    "color_resaltado": "&H0055D46A",
+    "palabras_resaltar": ["nunca", "siempre", "jamás", "regla", "error", "fatal",
+                          "muere", "mueres", "sobrevive", "olvida", "importa"],
+    "animacion_entrada": true
+  },
+
+  "audio": {
+    "normalizar": true,
+    "lufs": -14,
+    "ducking": true,
+    "volumen_sfx": 0.5,
+    "sfx_por_transicion": "whoosh"
+  },
+
+  "musica": {
+    "activar": true,
+    "archivo": "musica/fondo.mp3",
+    "volumen": 0.16,
+    "genero_auto": true
+  },
+
+  "venv_ml": ".venv-ml"
+}

@@ -1,0 +1,11 @@
+{
+  "motor": "image_gen integrado",
+  "referencia": "assets/la-noticia/01.png",
+  "direccion_comun": "Ilustración 2D cinematográfica horizontal 16:9; conservar cabeza crema, ojos negros, gorra negra y roja hacia atrás, buzo negro con capucha roja, pantalón cargo gris; una escena sin textos ni paneles.",
+  "escenas": {
+    "ventana.png": "Vista desde atrás, asomado con ambas manos al alféizar mirando hacia abajo a zombis, civiles huyendo, ambulancia y humo en la calle.",
+    "plan.png": "Inclinado sobre un mapa trazando una ruta con una mano, foto familiar y suministros al lado.",
+    "mochila.png": "Levantando mochila al hombro y sosteniendo linterna hacia el suelo, preparado para salir; puerta exterior cerrada.",
+    "mirilla.png": "Vista lateral trasera con ojo junto a la mirilla de puerta cerrada, mano apoyada y linterna baja; vecino todavía no visible."
+  }
+}
