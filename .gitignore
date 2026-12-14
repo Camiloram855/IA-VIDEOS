@@ -18,6 +18,7 @@ __pycache__/
 # Producciones y archivos temporales
 salida/
 /*.mp4
+/output.mp3
 *.log
 *.tmp
 Thumbs.db

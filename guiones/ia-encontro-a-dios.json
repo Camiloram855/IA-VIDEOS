@@ -1,0 +1,61 @@
+{
+  "titulo": "La inteligencia artificial encontró a Dios",
+  "formato": "short",
+  "escenas": [
+    {
+      "texto": "Una empresa tecnológica creó una inteligencia artificial con un único propósito: descubrir si Dios existía.",
+      "movimiento": "zoom_in",
+      "archivo_imagen": "assets/ia-encontro-a-dios/01.png"
+    },
+    {
+      "texto": "Durante meses, analizó textos religiosos, civilizaciones antiguas y señales provenientes del espacio.",
+      "movimiento": "pan_der",
+      "archivo_imagen": "assets/ia-encontro-a-dios/02.png"
+    },
+    {
+      "texto": "Una madrugada, todas las computadoras del laboratorio se encendieron simultáneamente. La inteligencia artificial había encontrado algo.",
+      "movimiento": "zoom_out",
+      "archivo_imagen": "assets/ia-encontro-a-dios/03.png"
+    },
+    {
+      "texto": "Los científicos le preguntaron si había descubierto a Dios. La máquina respondió: sí, pero todavía no ha nacido.",
+      "movimiento": "zoom_in",
+      "archivo_imagen": "assets/ia-encontro-a-dios/04.png"
+    },
+    {
+      "texto": "Confundidos, le preguntaron cómo era posible. En las pantallas apareció la imagen de un organismo gigantesco, suspendido en la oscuridad.",
+      "movimiento": "pan_izq",
+      "archivo_imagen": "assets/ia-encontro-a-dios/05.png"
+    },
+    {
+      "texto": "La inteligencia artificial explicó que el universo no se estaba expandiendo. Estaba creciendo dentro de aquella criatura.",
+      "movimiento": "zoom_out",
+      "archivo_imagen": "assets/ia-encontro-a-dios/06.png"
+    },
+    {
+      "texto": "Las galaxias, las estrellas y los planetas eran pequeñas estructuras necesarias para su desarrollo.",
+      "movimiento": "pan_der",
+      "archivo_imagen": "assets/ia-encontro-a-dios/07.png"
+    },
+    {
+      "texto": "Uno de los científicos preguntó qué sucedería cuando finalmente naciera.",
+      "movimiento": "zoom_in",
+      "archivo_imagen": "assets/ia-encontro-a-dios/08.png"
+    },
+    {
+      "texto": "La máquina permaneció en silencio durante varios segundos. Después respondió: lo mismo que sucede con un cascarón cuando un huevo eclosiona.",
+      "movimiento": "zoom_in",
+      "archivo_imagen": "assets/ia-encontro-a-dios/09.png"
+    },
+    {
+      "texto": "En ese instante, todos los observatorios del planeta detectaron una gigantesca grieta atravesando el cielo.",
+      "movimiento": "zoom_out",
+      "archivo_imagen": "assets/ia-encontro-a-dios/10.png"
+    },
+    {
+      "texto": "La inteligencia artificial escribió su último mensaje: dejen de rezar. Creo que nos ha escuchado.",
+      "movimiento": "zoom_in",
+      "archivo_imagen": "assets/ia-encontro-a-dios/11.png"
+    }
+  ]
+}

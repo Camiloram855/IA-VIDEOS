@@ -1,14 +1,5 @@
-"""Subtítulos estilo profesional: sincronía real por palabra, resaltados y animación.
-
-Construye un archivo .ass por escena usando los tiempos exactos de edge-tts
-(límites de palabra), no proporciones estimadas.
-"""
 import re
 from pathlib import Path
-
-from .util import RAIZ
-
-_CIERRE_RESALTE = r"}"
 
 
 def _t(seg):
@@ -27,12 +18,10 @@ def _resaltar(palabra, cfg):
     return False
 
 
-def _texto_ass(palabra, resaltada, animar, cfg):
+def _texto_ass(palabra, resaltada, cfg):
     color = (r"{\c" + cfg["subtitulos"]["color_resaltado"] + "&}"
              if resaltada else r"{\c" + cfg["subtitulos"]["color"] + "}")
-    anim = (r"{\fscx55\fscy55\t(0,110,\fscx110\fscy110)\t(110,190,\fscx100\fscy100)}"
-            if animar and cfg["subtitulos"].get("animacion_entrada", True) else "")
-    return anim + color + palabra + r"{\c&HFFFFFF&}"
+    return color + palabra + r"{\c&HFFFFFF&}"
 
 
 def _bloques(palabras, k):
@@ -49,25 +38,23 @@ def _bloques(palabras, k):
     return bloques
 
 
-def _ev(bloque, animar, cfg):
+def _ev(bloque, cfg):
     inicio, fin = bloque[0]["t0"], bloque[-1]["t1"]
     dur = fin - inicio
     if dur < 0.25:                      # demasiado rápido: estirar un poco
         fin = inicio + 0.25
     texto = " ".join(_texto_ass(p["p"], _resaltar(p["p"], cfg),
-                                animar and idx == 0, cfg)
-                     for idx, p in enumerate(bloque))
+                                cfg)
+                     for p in bloque)
     # clave \an2 centrado; el margen inferior lo posiciona
     return f"Dialogue: 0,{_t(inicio)},{_t(fin)},Def,,0,0,0,,{texto}"
 
 
-def construir(esc, voz_info, formato, cfg, W, H, destino: Path):
-    if not voz_info or not voz_info.get("palabras"):
-        return None
+def construir(palabras, formato, cfg, W, H, destino: Path):
     sub = cfg["subtitulos"]
     tamano = sub["tamano"][formato]
-    bloques = _bloques(voiz_palabras(voz_info), sub["palabras_por_bloque"])
-    lineas = [_ev(b, True, cfg) for b in bloques]
+    bloques = _bloques(palabras, sub["palabras_por_bloque"])
+    lineas = [_ev(b, cfg) for b in bloques]
 
     estilo = (
         "[Script Info]\nScriptType: v4.00+\n"
@@ -85,7 +72,3 @@ def construir(esc, voz_info, formato, cfg, W, H, destino: Path):
     )
     destino.write_text(estilo, encoding="utf-8")
     return destino
-
-
-def voiz_palabras(voz_info):
-    return voz_info["palabras"]

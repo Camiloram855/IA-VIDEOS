@@ -1,0 +1,30 @@
+{
+  "titulo": "El último piso",
+  "formato": "short",
+  "escenas": [
+    {
+      "texto": "Tu edificio tiene diez pisos. Esta noche, el ascensor se detiene en el once.",
+      "movimiento": "zoom_in"
+    },
+    {
+      "texto": "Las puertas se abren. Al fondo del pasillo reconoces el tapete de tu apartamento.",
+      "movimiento": "pan_der"
+    },
+    {
+      "texto": "Te llega un mensaje de tu mamá. Dice que lleva diez minutos esperando a que salgas del ascensor.",
+      "movimiento": "zoom_in"
+    },
+    {
+      "texto": "Le preguntas en qué piso está. Desde el fondo del pasillo oyes su voz. En el diez, cariño.",
+      "movimiento": "pan_izq"
+    },
+    {
+      "texto": "El botón del diez se apaga. Alguien te toma de la mano y susurra que esta vez le toca bajar a él.",
+      "movimiento": "zoom_out"
+    },
+    {
+      "texto": "Te giras y ves tu propia cara. Las puertas empiezan a cerrarse. ¿Sales al pasillo o te quedas con él?",
+      "movimiento": "zoom_in"
+    }
+  ]
+}

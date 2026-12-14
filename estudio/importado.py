@@ -1,5 +1,5 @@
 """Producción reproducible desde imágenes y narración subidas al panel."""
-import argparse
+from .alinear import transcribir
 import difflib
 import json
 import math
@@ -75,23 +75,15 @@ def producir(manifest):
     if duration>1800:
         raise ValueError('La narración admite hasta 30 minutos.')
     print('1/3 · Sincronizando palabras con la narración…',flush=True)
-    tasks=[{'audio':str(audio),'texto':' '.join(s['texto'] for s in g['escenas']), 'salida':str(job/'palabras.json')}]
-    (job/'alinear.json').write_text(json.dumps(tasks,ensure_ascii=False),encoding='utf-8')
-    py=RAIZ/'.venv-ml/Scripts/python.exe'
-    if not py.exists():
-        raise ValueError('Falta el entorno .venv-ml para sincronizar la narración.')
-    ejecutar([py,RAIZ/'estudio/ml/alinear.py','--tareas',job/'alinear.json'])
-    words=json.loads((job/'palabras.json').read_text(encoding='utf-8'))
+    words = transcribir(audio, " ".join(s["texto"] for s in g["escenas"]))
     starts=alinear_escenas(g,words,duration)
     cfg=json.loads((RAIZ/'config.json').read_text(encoding='utf-8'))
-    cfg['animacion']['kenburns']={'zoom':.045,'supermuestreo':2}
-    cfg['subtitulos'].update(animacion_entrada=False,palabras_por_bloque=5)
     fmt=g.get('formato','largo'); W,H=(1920,1080) if fmt=='largo' else (1080,1920)
-    construir({}, {'palabras':words},fmt,cfg,W,H,job/'subtitulos.ass')
+    construir(words,fmt,cfg,W,H,job/'subtitulos.ass')
     def stamp(t):
         ms=round(t*1000); h,ms=divmod(ms,3600000); m,ms=divmod(ms,60000); s,ms=divmod(ms,1000)
         return f'{h:02}:{m:02}:{s:02},{ms:03}'
-    (job/'subtitulos.srt').write_text('\n\n'.join(f"{i}\n{stamp(b[0]['t0'])} --> {stamp(b[-1]['t1'])}\n"+' '.join(w['p'] for w in b) for i,b in enumerate(_bloques(words,5),1)),encoding='utf-8')
+    (job/'subtitulos.srt').write_text('\n\n'.join(f"{i}\n{stamp(b[0]['t0'])} --> {stamp(b[-1]['t1'])}\n"+' '.join(w['p'] for w in b) for i,b in enumerate(_bloques(words,cfg['subtitulos']['palabras_por_bloque']),1)),encoding='utf-8')
     frames=[round(t*30) for t in starts]+[math.ceil(duration*30)]
     for i,(s,img) in enumerate(zip(g['escenas'],images)):
         print(f'2/3 · Animando escena {i+1} de {len(images)}…',flush=True)
