@@ -7,7 +7,11 @@ from elevenlabs.core.api_error import ApiError
 
 from .util import RAIZ
 
-VOCES = {"gaspar": "3M4zHJpega0h0ehbBKu1", "george": "JBFqnCBsd6RMkjVDRZzb"}
+VOCES = {
+    "gaspar": "3M4zHJpega0h0ehbBKu1",
+    "george": "JBFqnCBsd6RMkjVDRZzb",
+    "personalizada": "htFfPSZGJwjBv1CL0aMD",
+}
 
 
 def generar(voz, texto):

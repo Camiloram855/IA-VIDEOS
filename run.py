@@ -112,9 +112,11 @@ class Manejador(BaseHTTPRequestHandler):
                 '.png', '.jpg', '.jpeg', '.webp', '.mp4', '.wav', '.mp3', '.m4a', '.ogg', '.srt', '.json'
             }:
                 return self.send_error(403)
-            tipos = {".png": "image/png", ".mp4": "video/mp4", ".jpg": "image/jpeg",
+            tipos = {".json": "application/json; charset=utf-8", ".png": "image/png", ".mp4": "video/mp4", ".jpg": "image/jpeg",
                      ".wav": "audio/wav", ".mp3": "audio/mpeg"}
             return self._archivo(ruta, tipos.get(ruta.suffix.lower(), "application/octet-stream"))
+        if u.path.startswith('/api/'):
+            return self._json({'error': 'Función no disponible. Reinicia el estudio y actualiza la página.'}, 404)
         self.send_error(404)
 
     def do_POST(self):
@@ -131,25 +133,32 @@ class Manejador(BaseHTTPRequestHandler):
         if u.path == '/api/subir':
             name=parse_qs(u.query).get('nombre',['archivo'])[0]
             ext=Path(name).suffix.lower()
-            if ext not in ('.png','.jpg','.jpeg','.webp','.mp3','.wav','.m4a','.ogg'):
-                raise ValueError('Formato no admitido. Usa PNG/JPG/WebP o MP3/WAV/M4A/OGG.')
+            if ext not in ('.png','.jpg','.jpeg','.webp','.mp3','.wav','.m4a','.ogg','.mp4'):
+                raise ValueError('Formato no admitido. Usa PNG/JPG/WebP, MP3/WAV/M4A/OGG o MP4.')
             length=int(self.headers.get('Content-Length',0))
             if not 0<length<=200*1024*1024:
                 raise ValueError('El archivo debe pesar entre 1 byte y 200 MB.')
             folder=RAIZ/'assets/subidos'; folder.mkdir(parents=True, exist_ok=True)
             p=folder/(uuid.uuid4().hex+ext)
-            with p.open('wb') as f:
-                left=length
-                while left:
-                    chunk=self.rfile.read(min(left,1024*1024))
-                    if not chunk: raise ValueError('Carga incompleta')
-                    f.write(chunk); left-=len(chunk)
-            if ext in ('.png','.jpg','.jpeg','.webp'):
-                from PIL import Image
-                with Image.open(p) as im: im.verify()
-            else:
-                from estudio.util import duracion
-                if not 0<duracion(p)<=1800: raise ValueError('Audio vacío o de más de 30 minutos.')
+            try:
+                with p.open('wb') as f:
+                    left=length
+                    while left:
+                        chunk=self.rfile.read(min(left,1024*1024))
+                        if not chunk: raise ValueError('Carga incompleta')
+                        f.write(chunk); left-=len(chunk)
+                if ext in ('.png','.jpg','.jpeg','.webp'):
+                    from PIL import Image
+                    with Image.open(p) as im: im.verify()
+                elif ext == '.mp4':
+                    from estudio.importado import duracion_video
+                    duracion_video(p)
+                else:
+                    from estudio.util import duracion
+                    if not 0<duracion(p)<=1800: raise ValueError('Audio vacío o de más de 30 minutos.')
+            except Exception:
+                p.unlink(missing_ok=True)
+                raise
             return self._json({'ruta':p.relative_to(RAIZ).as_posix(),'nombre':name})
         datos = self._leer_cuerpo()
         if u.path == '/api/narracion':
@@ -159,10 +168,14 @@ class Manejador(BaseHTTPRequestHandler):
             ruta = generar(datos['voz'], datos['texto'])
             return self._json({'ruta': ruta.relative_to(RAIZ).as_posix()})
         if u.path == '/api/importado':
-            from estudio.importado import validar,ruta_local
+            from estudio.importado import validar,ruta_local,recurso_visual,duracion_video
             g=datos['guion']; validar(g)
             ruta_local(datos['audio'])
-            for s in g['escenas']: ruta_local(s['archivo_imagen'])
+            if datos.get('video_base'):
+                duracion_video(ruta_local(datos['video_base']))
+            else:
+                for s in g['escenas']:
+                    recurso_visual(s)
             with LOCK:
                 if ESTADO['corriendo']:
                     return self._json({'error':'Ya hay una producción en curso.'},409)
@@ -173,12 +186,33 @@ class Manejador(BaseHTTPRequestHandler):
                 ESTADO.update(corriendo=True,codigo=None,log=[],resultado={'video':base+'/final.mp4','subtitulos':base+'/subtitulos.srt','proyecto':base+'/proyecto.json'})
                 threading.Thread(target=_ejecutar_job,args=([sys.executable,'-X','utf8','-u','-m','estudio.importado',manifest],),daemon=True).start()
             return self._json({'ok':True})
-        self.send_error(404)
+        return self._json({'error': 'Función no disponible. Reinicia el estudio y actualiza la página.'}, 404)
+
+
+class ServidorEstudio(ThreadingHTTPServer):
+    allow_reuse_address = False
+    allow_reuse_port = False
+
+    def server_bind(self):
+        import socket
+        if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
 
 
 def abrir():
-    servidor = ThreadingHTTPServer(("127.0.0.1", PUERTO), Manejador)
     url = f"http://127.0.0.1:{PUERTO}"
+    try:
+        servidor = ServidorEstudio(("127.0.0.1", PUERTO), Manejador)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) not in (10048, 10013):
+            raise
+        from urllib.request import urlopen
+        with urlopen(url + "/api/estado", timeout=3) as respuesta:
+            if "corriendo" not in json.load(respuesta):
+                raise RuntimeError("El puerto del estudio está ocupado.") from exc
+        webbrowser.open(url)
+        return
     print(f"Estudio abierto en {url}  (Ctrl+C para cerrar)")
     threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:

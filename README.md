@@ -29,12 +29,16 @@ El instalador prepara el entorno local `.venv-ml`. Después ejecuta `.\abrir-est
 
 ## Crear un video
 
-Para probar con archivos incluidos, importa **guiones/la-noticia-panel.json** y pulsa **Generar video**. El ejemplo ya tiene asignadas las imágenes y la narración.
+Para empezar, importa **guiones/ejemplo-historia.json** como plantilla y asigna tus propias imágenes y narración.
 
 1. Importa un JSON o pega el guion y pulsa **Cargar escenas**. Elige horizontal (1920 × 1080) o vertical (1080 × 1920).
-2. Asigna una imagen PNG, JPG o WebP por escena. Para cargar un lote, numera los archivos en orden (01, 02, 03…).
+2. Asigna una imagen por escena o carga un lote numerado en orden. Elige el movimiento de cámara de cada escena.
 3. Sube la narración completa en MP3, WAV, M4A u OGG (hasta 200 MB y 30 minutos). Lee el texto de las escenas en orden para sincronizar los cortes y subtítulos.
 4. Pulsa **Generar video**. Cuando termine, reproduce el resultado y descarga el MP4, los subtítulos SRT o el proyecto JSON.
+
+## Montar un video de Blender
+
+Carga el guion. En **Fuente del video**, selecciona **Usar video de Blender (MP4)**, carga un archivo de hasta 200 MB y 30 minutos y agrega la narración. En el montaje se conservan los cortes del MP4, se sustituye su audio por la voz y se generan subtítulos. El video se ajusta al formato elegido sin recortar el encuadre. Si hace falta, se sostiene el último fotograma hasta tres segundos después de la última palabra. Para que los gestos y cortes coincidan con la voz, ajusta la narración a los tiempos del video antes de subirla.
 
 ## Narración para ElevenLabs
 

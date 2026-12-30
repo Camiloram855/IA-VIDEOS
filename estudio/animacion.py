@@ -1,7 +1,7 @@
 def _easing_expr(zoom, n):
-    """Zoom con easing cuadrático (suaviza inicio y fin, evita el salto de zoompan)."""
+    """Curva con aceleración y desaceleración suaves."""
     p = f"min(on/{max(1, n - 1)},1)"
-    suave = f"({p}*{p}*(3-2*{p}))"       # smoothstep
+    suave = f"({p}*{p}*{p}*(10-15*{p}+6*{p}*{p}))"
     return suave, zoom
 
 
@@ -33,5 +33,5 @@ def filtro_kenburns(efecto, n, W, H, fps, cfg):
     zp = f"z='{zoom}':x='(iw-iw/zoom)*{x}':y='(ih-ih/zoom)*{y}'"
     s = kb["supermuestreo"]
     return (f"scale={s * W}:{s * H}:force_original_aspect_ratio=increase:flags=lanczos,"
-            f"crop={s * W}:{s * H},"
+            f"format=yuv444p,crop={s * W}:{s * H},"
             f"zoompan={zp}:d={n}:s={W}x{H}:fps={fps}")

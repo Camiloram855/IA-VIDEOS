@@ -23,3 +23,33 @@ salida/
 *.tmp
 Thumbs.db
 .DS_Store
+
+# Referencias privadas de producción
+/referencias-locales/
+
+# Material de trabajo local
+/assets/
+/personajes/
+/musica/*
+!/musica/.gitkeep
+/guiones/*
+!/guiones/ejemplo-historia.json
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.svg
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.mp3
+*.wav
+*.ogg
+*.m4a
+*.flac
+*.aac
+*.blend*

@@ -25,18 +25,36 @@
 <small id="copiaEstado" role="status"></small>
 </details>
 </section>
-<section><h2>2. Asigna una imagen a cada escena</h2><p>Selecciona cada imagen debajo de su escena. O carga un lote: se ordena por nombre (01, 02, 03…) y se asigna en ese orden. Revisa las miniaturas antes de generar.</p><input id="batch" aria-label="Cargar imágenes en lote" type="file" multiple accept="image/png,image/jpeg,image/webp"><div id="scenes"><p>Carga un guion para ver sus escenas.</p></div></section>
+<section><h2>2. Elige el material visual</h2>
+<label for="modoVisual">Fuente del video</label>
+<select id="modoVisual"><option value="imagenes">Imágenes por escena</option><option value="video">Usar video de Blender (MP4)</option></select>
+<div id="panelVideoBase" hidden>
+<p>Sube un MP4 de hasta 200 MB y 30 minutos. Se respetan sus cortes y la narración sustituye el audio del archivo.</p>
+<input id="archivoVideoBase" aria-label="Subir video base" type="file" accept=".mp4,video/mp4">
+<p id="estadoVideoBase" role="status">Falta subir el MP4.</p>
+<video id="vistaVideoBase" controls playsinline muted preload="metadata" hidden></video>
+</div>
+<div id="panelImagenes"><p>Sube una imagen por escena o un lote ordenado por nombre. Elige el movimiento de cámara debajo de cada imagen.</p><input id="batch" aria-label="Cargar imágenes en lote" type="file" multiple accept="image/png,image/jpeg,image/webp"><div id="scenes"><p>Carga un guion para ver sus escenas.</p></div></div></section>
 <section><h2>3. Narración</h2>
 <label for="voz">Voz de ElevenLabs</label>
-<div class="row"><select id="voz"><option value="gaspar">Mr Gaspar · API de pago</option><option value="george">George</option></select>
+<div class="row"><select id="voz"><option value="gaspar">Mr Gaspar · API de pago</option><option value="george">George</option><option value="personalizada">Antonio</option></select>
 <button id="crearVoz" disabled>Generar narración</button></div>
 <small>Envía el texto a ElevenLabs y consume créditos. También puedes subir tu propio audio.</small>
 <p id="estadoVoz" role="status"></p><p>MP3, WAV, M4A u OGG. Hasta 200 MB y 30 minutos. Se conserva el ritmo de tu grabación, sin añadir pausas entre escenas.</p><input id="audioFile" aria-label="Subir narración" type="file" accept=".mp3,.wav,.m4a,.ogg"><audio id="audioPreview" controls hidden></audio></section>
-</div><aside><h2>Generar video</h2><p id="summary">Todavía no hay un guion cargado.</p><p>Movimiento suave de cámara, cortes limpios y subtítulos sincronizados con tu narración.</p><button id="generate" class="primary" disabled>Generar video</button><button id="save" disabled>Guardar proyecto JSON</button><p id="message" role="status" aria-live="polite"></p><progress id="busy" hidden></progress><pre id="log"></pre><div id="result" hidden><video id="video" controls></video><a id="download" class="link" download="video.mp4">Descargar MP4</a><br><a id="srt" download="subtitulos.srt">Descargar subtítulos SRT</a><br><a id="project" download="proyecto.json">Descargar proyecto</a></div><footer>Los archivos se guardan en este equipo. El procesamiento puede tardar varios minutos.</footer></aside></main>
+</div><aside><h2>Generar video</h2><p id="summary">Todavía no hay un guion cargado.</p><p>Exporta con la narración y los subtítulos sincronizados.</p><button id="generate" class="primary" disabled>Generar video</button><button id="save" disabled>Guardar proyecto JSON</button><p id="message" role="status" aria-live="polite"></p><progress id="busy" hidden></progress><pre id="log"></pre><div id="result" hidden><video id="video" controls></video><a id="download" class="link" download="video.mp4">Descargar MP4</a><br><a id="srt" download="subtitulos.srt">Descargar subtítulos SRT</a><br><a id="project" download="proyecto.json">Descargar proyecto</a></div><footer>Los archivos se guardan en este equipo. El procesamiento puede tardar varios minutos.</footer></aside></main>
 <script>
-const $=id=>document.getElementById(id);let g=null,audio=null,pending=0,running=false,enviando=false,dirty=false,awaitingResult=false;
+const $=id=>document.getElementById(id);let g=null,audio=null,videoBase=null,pending=0,running=false,enviando=false,dirty=false,awaitingResult=false;
 const message=t=>$('message').textContent=t;
-async function request(url,options){const r=await fetch(url,options);const d=await r.json();if(!r.ok)throw Error(d.error||'No se pudo completar la operación');return d}
+async function request(url,options){
+  const r=await fetch(url,options);
+  if(!r.headers.get('content-type')?.includes('application/json')){
+    const detalle=r.status===404?'Esta función no está disponible en el servidor abierto.':'El servidor devolvió una respuesta inesperada.';
+    throw Error(detalle+' Guarda tu proyecto y reinicia abrir-estudio.bat. (HTTP '+r.status+')');
+  }
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error||'No se pudo completar la operación');
+  return d;
+}
 function formatoActual(){
   return g.formato==='short'?'Vertical · 1080 × 1920':'Horizontal · 1920 × 1080';
 }
@@ -52,9 +70,12 @@ $('nuevo').onclick=()=>{
   $('estadoVoz').textContent='';
   g=null;
   audio=null;
+  videoBase=null;
+  $('modoVisual').value='imagenes';
+  mostrarVideoBase();
   dirty=false;
   awaitingResult=false;
-  for(const id of ['jsonText','jsonFile','batch','audioFile','narracion'])$(id).value='';
+  for(const id of ['jsonText','jsonFile','batch','audioFile','archivoVideoBase','narracion'])$(id).value='';
   for(const id of ['audioPreview','video']){
     $(id).pause();
     $(id).removeAttribute('src');
@@ -91,10 +112,53 @@ $('crearVoz').onclick=async()=>{
   }catch(e){$('estadoVoz').textContent=e.message}
   finally{pending--;refresh()}
 };
+function modoVideo(){return $('modoVisual').value==='video'}
+function proyecto(){
+  return {guion:g,audio,...(modoVideo()&&videoBase?{video_base:videoBase}:{})};
+}
+function mostrarVideoBase(){
+  const vista=$('vistaVideoBase');
+  vista.pause();
+  if(videoBase)vista.src='/media/'+videoBase;
+  else{vista.removeAttribute('src');vista.load()}
+  vista.hidden=!videoBase;
+  $('estadoVideoBase').textContent=videoBase?'MP4 listo.':'Falta subir el MP4.';
+}
+$('modoVisual').onchange=()=>{
+  $('vistaVideoBase').pause();
+  sincronizar();
+  if(g)actualizarFormato();
+  else refresh();
+};
+$('archivoVideoBase').onchange=async e=>{
+  const archivo=e.target.files[0];
+  if(!archivo)return;
+  try{
+    videoBase=(await upload(archivo)).ruta;
+    mostrarVideoBase();
+    sincronizar();
+    if(g)actualizarFormato();
+    message('Video base listo.');
+  }catch(error){message(error.message)}
+  finally{e.target.value='';refresh()}
+};
 function refresh(){
-  $('crearVoz').disabled=!g||dirty||running||pending>0;
-  $('voz').disabled=$('example').disabled=$('jsonText').disabled=running||pending>0;
-$('nuevo').disabled=running||pending>0||enviando;const count=g?g.escenas.filter(s=>s.archivo_imagen).length:0;$('summary').textContent=g?`${g.titulo||'Sin título'} · ${formatoActual()} · ${g.escenas.length} escenas · ${count} imágenes · ${audio?'voz lista':'falta narración'}`:'Todavía no hay un guion cargado.';$('generate').disabled=!g||!audio||count!==g.escenas.length||pending>0||running||dirty;$('save').disabled=!g||dirty||pending>0;document.querySelectorAll('#apply,#batch,#jsonFile,#audioFile,#format,#scenes input,#scenes select').forEach(e=>e.disabled=running||pending>0||(dirty&&e.closest('#scenes')));$('format').disabled=running||pending>0||!g||dirty;$('busy').hidden=!(running||pending>0)}
+  const ocupado=running||pending>0||enviando;
+  const cantidad=g?g.escenas.filter(s=>s.archivo_imagen).length:0;
+  const visual=modoVideo()?(videoBase?'MP4 listo':'falta MP4'):`${cantidad} imágenes`;
+  $('panelVideoBase').hidden=!modoVideo();
+  $('panelImagenes').hidden=modoVideo();
+  $('summary').textContent=g?`${g.titulo||'Sin título'} · ${formatoActual()} · ${visual} · ${audio?'voz lista':'falta narración'}`:'Todavía no hay un guion cargado.';
+  $('crearVoz').disabled=!g||dirty||ocupado;
+  $('nuevo').disabled=ocupado;
+  $('generate').disabled=!g||!audio||ocupado||dirty||(modoVideo()?!videoBase:cantidad!==g.escenas.length);
+  $('save').disabled=!g||dirty||ocupado;
+  for(const id of ['voz','example','jsonText','apply','batch','jsonFile','audioFile','modoVisual','archivoVideoBase'])$(id).disabled=ocupado;
+  document.querySelectorAll('#scenes input,#scenes select').forEach(e=>e.disabled=ocupado||dirty);
+  $('archivoVideoBase').disabled=ocupado||!g||dirty;
+  $('format').disabled=ocupado||!g||dirty;
+  $('busy').hidden=!ocupado;
+}
 async function upload(file){pending++;refresh();try{message('Subiendo '+file.name+'…');return await request('/api/subir?nombre='+encodeURIComponent(file.name),{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:file})}finally{pending--;refresh()}}
 const movimientos=[
   ['zoom_in','Acercamiento suave'],['zoom_out','Alejamiento suave'],
@@ -107,7 +171,7 @@ const movimientos=[
   ['diagonal_abajo_der','Diagonal ↘ abajo derecha'],['fijo','Cámara fija']
 ];
 function sincronizar(){
-  if(g&&!dirty)$('jsonText').value=JSON.stringify(audio?{guion:g,audio}:g,null,2);
+  if(g&&!dirty)$('jsonText').value=JSON.stringify(audio||modoVideo()&&videoBase?proyecto():g,null,2);
 }
 function narrar(){
   const texto=g.escenas.map(s=>s.texto.trim()).join('\n\n');
@@ -143,12 +207,12 @@ select.onchange=()=>{
   message('Movimiento actualizado. Genera el video para ver el cambio.');
 };
 panel.append(title,p,input,select);div.append(im,panel);root.append(div)});refresh()}
-function load(value){const data=value.guion||value;if(!Array.isArray(data.escenas)||!data.escenas.length||data.escenas.length>100||data.escenas.some(s=>typeof s.texto!=='string'||!s.texto.trim()))throw Error('Incluye entre 1 y 100 escenas, cada una con texto de narración.');if(data.formato&&!['short','largo'].includes(data.formato))throw Error('Usa short o largo en formato.');awaitingResult=false;$('estadoVoz').textContent='';$('log').textContent='';g=data;audio=value.audio||null;g.formato=g.formato||'largo';$('format').value=g.formato;dirty=false;narrar();$('audioPreview').hidden=!audio;if(audio)$('audioPreview').src='/media/'+audio;draw();actualizarFormato();message('Guion cargado. Revisa las imágenes y agrega la narración.')}
+function load(value){const data=value.guion||value;if(!Array.isArray(data.escenas)||!data.escenas.length||data.escenas.length>100||data.escenas.some(s=>typeof s.texto!=='string'||!s.texto.trim()))throw Error('Incluye entre 1 y 100 escenas, cada una con texto de narración.');if(data.formato&&!['short','largo'].includes(data.formato))throw Error('Usa short o largo en formato.');awaitingResult=false;$('estadoVoz').textContent='';$('log').textContent='';g=data;g.escenas.forEach(s=>delete s.animacion_3d);audio=value.audio||null;videoBase=value.video_base||null;$('modoVisual').value=videoBase?'video':'imagenes';mostrarVideoBase();g.formato=g.formato||'largo';$('format').value=g.formato;dirty=false;narrar();$('audioPreview').hidden=!audio;if(audio)$('audioPreview').src='/media/'+audio;draw();actualizarFormato();message('Guion cargado. Elige el material visual y agrega la narración.')}
 $('apply').onclick=()=>{try{load(JSON.parse($('jsonText').value))}catch(e){message('No se pudo cargar el JSON: '+e.message)}};
 $('jsonText').oninput=()=>{dirty=true;$('vozTexto').hidden=true;refresh();message('Pulsa Cargar escenas para aplicar los cambios del JSON.')};
 $('jsonFile').onchange=async e=>{pending++;try{dirty=true;$('vozTexto').hidden=true;refresh();$('jsonText').value=await e.target.files[0].text();load(JSON.parse($('jsonText').value))}catch(e){message(e.message)}finally{pending--;refresh()}};
 $('example').onclick=()=>{$('jsonText').value=JSON.stringify({titulo:'Mi historia',formato:'largo',escenas:[{texto:'Imagina que estás en tu cuarto, mirando el celular.',movimiento:'zoom_in'},{texto:'De repente, escuchas tres golpes en la puerta.',movimiento:'pan_der'}]},null,2);dirty=true;$('vozTexto').hidden=true;refresh();message('Ejemplo listo. Pulsa Cargar escenas.')};
-$('batch').onchange=async e=>{if(!g)return message('Carga primero el guion.');const files=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));if(files.length!==g.escenas.length)return message(`Selecciona ${g.escenas.length} imágenes o asígnalas individualmente.`);pending++;refresh();try{for(let i=0;i<files.length;i++)g.escenas[i].archivo_imagen=(await upload(files[i])).ruta;sincronizar();draw();message('Lote asignado por nombre. Revisa el orden de las imágenes.')}catch(e){message(e.message)}finally{pending--;refresh()}};
+$('batch').onchange=async e=>{if(!g)return message('Carga primero el guion.');const files=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));if(files.length!==g.escenas.length)return message(`Selecciona ${g.escenas.length} imágenes o asígnalas individualmente.`);pending++;refresh();try{for(let i=0;i<files.length;i++){g.escenas[i].archivo_imagen=(await upload(files[i])).ruta;}sincronizar();draw();message('Lote asignado por nombre. Revisa el orden de las imágenes.')}catch(e){message(e.message)}finally{pending--;refresh()}};
 $('audioFile').onchange=async e=>{try{audio=(await upload(e.target.files[0])).ruta;sincronizar();$('audioPreview').src='/media/'+audio;$('audioPreview').hidden=false;$('estadoVoz').textContent='';message('Narración lista.');refresh()}catch(e){message(e.message)}};
 $('format').onchange=()=>{
   if(!g||dirty)return;
@@ -157,8 +221,8 @@ $('format').onchange=()=>{
   actualizarFormato();
   message(formatoActual()+'. Pulsa Generar video para exportar en este formato.');
 };
-$('save').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({guion:g,audio},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='proyecto.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-$('generate').onclick=async()=>{enviando=true;running=true;$('log').textContent='';refresh();$('result').hidden=true;message('Iniciando producción…');try{await request('/api/importado',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({guion:g,audio})});awaitingResult=true}catch(e){running=false;message(e.message)}finally{enviando=false;refresh()}};
+$('save').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(proyecto(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='proyecto.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('generate').onclick=async()=>{enviando=true;running=true;$('log').textContent='';refresh();$('result').hidden=true;message('Iniciando producción…');try{await request('/api/importado',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(proyecto())});awaitingResult=true}catch(e){running=false;message(e.message)}finally{enviando=false;refresh()}};
 async function poll(){
   try{
     const esperando=awaitingResult;
